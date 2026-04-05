@@ -1,0 +1,732 @@
+/* ============================================
+   Island Escape CYOA — Arcade / Neon theme
+   ============================================ */
+
+:root {
+  --bg: #0a0a12;
+  --bg-panel: #12121f;
+  --neon-cyan: #00f5ff;
+  --neon-magenta: #ff00aa;
+  --neon-green: #39ff14;
+  --neon-gold: #ffd700;
+  --neon-red: #ff3366;
+  --text: #e8e8f0;
+  --text-dim: #8890a0;
+  --font: "Press Start 2P", monospace;
+  --glow-cyan: 0 0 12px rgba(0, 245, 255, 0.6);
+  --glow-mag: 0 0 12px rgba(255, 0, 170, 0.5);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 10px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+#app {
+  min-height: 100vh;
+  position: relative;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ----- Screens ----- */
+.screen {
+  display: none;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 1.2rem;
+}
+
+.screen.active {
+  display: flex;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(5, 5, 12, 0.94);
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+}
+
+.overlay:not(.active):not(.hidden) {
+  display: none;
+}
+
+#screen-intro {
+  flex-direction: column;
+  gap: 2rem;
+}
+
+#screen-intro.active {
+  display: flex;
+}
+
+#screen-game.active {
+  display: flex;
+  padding-bottom: 0;
+}
+
+/* Start */
+#screen-start {
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(0, 245, 255, 0.12) 0%, transparent 50%),
+    var(--bg);
+}
+
+.game-title {
+  font-size: clamp(0.65rem, 2.5vw, 1rem);
+  text-align: center;
+  color: var(--neon-cyan);
+  text-shadow: var(--glow-cyan), 0 0 24px rgba(0, 245, 255, 0.3);
+  max-width: 90vw;
+  line-height: 1.9;
+}
+
+/* Buttons */
+.btn {
+  font-family: var(--font);
+  font-size: 8px;
+  padding: 12px 20px;
+  border: 2px solid var(--neon-cyan);
+  background: var(--bg-panel);
+  color: var(--neon-cyan);
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: box-shadow 0.2s, transform 0.15s, border-color 0.2s, color 0.2s;
+}
+
+.btn:hover {
+  box-shadow: var(--glow-cyan), inset 0 0 20px rgba(0, 245, 255, 0.08);
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-primary {
+  border-color: var(--neon-magenta);
+  color: var(--neon-magenta);
+}
+
+.btn-primary:hover {
+  box-shadow: var(--glow-mag), inset 0 0 20px rgba(255, 0, 170, 0.1);
+}
+
+.btn-secondary {
+  border-color: var(--neon-green);
+  color: var(--neon-green);
+}
+
+.btn-secondary:hover {
+  box-shadow: 0 0 12px rgba(57, 255, 20, 0.5);
+}
+
+.btn-small {
+  padding: 8px 12px;
+  font-size: 6px;
+}
+
+.btn-arrow {
+  font-size: 24px;
+  padding: 16px 28px;
+  border-radius: 4px;
+}
+
+.intro-line {
+  font-size: clamp(8px, 2.2vw, 11px);
+  max-width: 42rem;
+  color: var(--text);
+  line-height: 2;
+  min-height: 4em;
+}
+
+/* ----- Game HUD ----- */
+.hud {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 0.8rem;
+}
+
+.hud-stats {
+  flex: 1;
+  min-width: 200px;
+}
+
+.stat-row {
+  margin-bottom: 6px;
+  color: var(--neon-gold);
+  font-size: 8px;
+}
+
+.bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+.bar-wrap .label {
+  width: 28px;
+  font-size: 6px;
+  color: var(--text-dim);
+}
+
+.bar {
+  flex: 1;
+  min-width: 80px;
+  height: 14px;
+  background: #1a1a28;
+  border: 1px solid var(--text-dim);
+  overflow: hidden;
+}
+
+.bar-hp {
+  border-color: var(--neon-red);
+}
+
+.bar-xp {
+  border-color: var(--neon-gold);
+}
+
+.bar-enemy {
+  border-color: var(--neon-magenta);
+  width: 100%;
+  min-width: 0;
+}
+
+.bar-fill {
+  height: 100%;
+  width: 0%;
+  transition: width 0.35s ease;
+}
+
+.bar-hp .bar-fill {
+  background: linear-gradient(90deg, #aa2244, var(--neon-red));
+  box-shadow: 0 0 8px rgba(255, 51, 102, 0.5);
+}
+
+.bar-xp .bar-fill {
+  background: linear-gradient(90deg, #886600, var(--neon-gold));
+}
+
+.bar-enemy .bar-fill {
+  background: linear-gradient(90deg, #660044, var(--neon-magenta));
+}
+
+.bar-text {
+  font-size: 6px;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.hud-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* Scene */
+.scene-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  border: 2px solid var(--neon-cyan);
+  box-shadow: var(--glow-cyan);
+  overflow: hidden;
+  min-height: 28vh;
+  max-height: 40vh;
+}
+
+.scene-image {
+  width: 100%;
+  height: 28vh;
+  max-height: 40vh;
+  background-size: cover;
+  background-position: center;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.scene-enter .scene-image {
+  animation: sceneIn 0.5s ease forwards;
+}
+
+.scene-exit .scene-image {
+  animation: sceneOut 0.35s ease forwards;
+}
+
+@keyframes sceneIn {
+  from {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes sceneOut {
+  to {
+    opacity: 0.4;
+    transform: scale(0.98);
+  }
+}
+
+/* Narrative */
+.narrative {
+  flex: 1;
+  max-width: 720px;
+  margin: 1rem auto;
+  width: 100%;
+  min-height: 8em;
+}
+
+.story-text {
+  font-size: clamp(7px, 2vw, 9px);
+  line-height: 2;
+  color: var(--text);
+  margin: 0;
+}
+
+.story-text.typing::after {
+  content: "▌";
+  color: var(--neon-cyan);
+  animation: blink 0.7s step-end infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.weapon-hud {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: 720px;
+  margin: 0 auto 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--text-dim);
+  font-size: 6px;
+}
+
+.weapon-hud .label {
+  color: var(--neon-gold);
+}
+
+.weapon-hud .hint {
+  color: var(--neon-cyan);
+}
+
+.weapon-hud .cd {
+  color: var(--neon-red);
+}
+
+/* Choices */
+.choices-nav {
+  max-width: 720px;
+  margin: 0 auto;
+  width: 100%;
+  padding-bottom: 8px;
+}
+
+.choices-generic {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.choices-generic .btn-choice {
+  width: 100%;
+  text-align: left;
+}
+
+.choices-location {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.btn-choice.btn-left {
+  flex: 1;
+  border-color: var(--neon-green);
+  color: var(--neon-green);
+}
+
+.btn-choice.btn-left:hover {
+  box-shadow: 0 0 12px rgba(57, 255, 20, 0.45);
+}
+
+.btn-choice.btn-right {
+  flex: 1;
+  border-color: var(--neon-magenta);
+  color: var(--neon-magenta);
+}
+
+.btn-choice.btn-right:hover {
+  box-shadow: var(--glow-mag);
+}
+
+/* Inventory */
+.inventory-bar {
+  margin-top: auto;
+  padding: 10px 0;
+  border-top: 2px solid var(--neon-cyan);
+  box-shadow: 0 -4px 20px rgba(0, 245, 255, 0.08);
+}
+
+.inv-label {
+  display: block;
+  font-size: 6px;
+  color: var(--text-dim);
+  margin-bottom: 8px;
+}
+
+.inventory-slots {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.inv-slot {
+  width: 56px;
+  height: 56px;
+  border: 2px solid var(--text-dim);
+  background: var(--bg-panel);
+  cursor: pointer;
+  font-size: 5px;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--neon-cyan);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  word-break: break-word;
+}
+
+.inv-slot:hover {
+  border-color: var(--neon-cyan);
+  box-shadow: var(--glow-cyan);
+}
+
+.inv-slot.empty {
+  color: var(--text-dim);
+  cursor: default;
+}
+
+.inv-slot.equipped {
+  border-color: var(--neon-gold);
+  box-shadow: 0 0 8px rgba(255, 215, 0, 0.35);
+}
+
+/* Combat */
+.combat-overlay {
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+}
+
+.combat-overlay.active {
+  display: flex !important;
+}
+
+.combat-panel {
+  width: min(100%, 420px);
+  border: 3px solid var(--neon-magenta);
+  padding: 16px;
+  background: var(--bg-panel);
+  box-shadow: var(--glow-mag);
+}
+
+.combat-title {
+  font-size: 10px;
+  color: var(--neon-magenta);
+  margin: 0 0 12px;
+  text-align: center;
+}
+
+.enemy-visual {
+  margin-bottom: 12px;
+}
+
+.enemy-sprite {
+  width: 100%;
+  height: 100px;
+  background: linear-gradient(180deg, #2a1a35, #1a1020);
+  border: 2px solid var(--neon-magenta);
+  margin-bottom: 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+.enemy-sprite.hit-flash {
+  animation: hitFlash 0.25s ease;
+}
+
+.enemy-sprite.shake {
+  animation: shake 0.4s ease;
+}
+
+.enemy-sprite.ability-lightning {
+  animation: lightningBg 0.6s ease;
+}
+
+.enemy-sprite.ability-fire {
+  animation: fireBg 0.8s ease;
+}
+
+.enemy-sprite.ability-void {
+  animation: voidBg 0.7s ease;
+}
+
+@keyframes hitFlash {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(2.5) hue-rotate(90deg);
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes lightningBg {
+  0%,
+  100% {
+    box-shadow: inset 0 0 0 transparent;
+  }
+  25%,
+  75% {
+    box-shadow: inset 0 0 40px #00f5ff;
+    background: linear-gradient(180deg, #1a3040, #0a2030);
+  }
+}
+
+@keyframes fireBg {
+  0%,
+  100% {
+    box-shadow: inset 0 0 0 transparent;
+  }
+  50% {
+    box-shadow: inset 0 0 50px #ff4400;
+    background: linear-gradient(180deg, #402010, #201008);
+  }
+}
+
+@keyframes voidBg {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(0.4) contrast(1.5);
+    box-shadow: inset 0 0 60px #8800ff;
+  }
+}
+
+.enemy-name {
+  font-size: 7px;
+  color: var(--neon-magenta);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.combat-log {
+  height: 100px;
+  overflow-y: auto;
+  font-size: 6px;
+  color: var(--text-dim);
+  border: 1px solid #333;
+  padding: 8px;
+  margin-bottom: 12px;
+  line-height: 1.8;
+}
+
+.combat-log p {
+  margin: 0 0 4px;
+}
+
+.combat-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.combat-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.combat-items .btn {
+  font-size: 5px;
+  padding: 8px 10px;
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal-inner {
+  border: 2px solid var(--neon-gold);
+  padding: 20px;
+  max-width: 360px;
+  background: var(--bg-panel);
+  text-align: center;
+}
+
+.modal-inner h3 {
+  font-size: 9px;
+  color: var(--neon-gold);
+  margin-top: 0;
+}
+
+.modal-inner p {
+  font-size: 6px;
+  color: var(--text-dim);
+}
+
+.replace-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin: 16px 0;
+}
+
+/* Side panel map */
+.side-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(100%, 280px);
+  height: 100%;
+  background: var(--bg-panel);
+  border-left: 2px solid var(--neon-cyan);
+  z-index: 150;
+  padding: 12px;
+  overflow-y: auto;
+  box-shadow: -8px 0 24px rgba(0, 0, 0, 0.5);
+}
+
+.side-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.side-panel-head h3 {
+  font-size: 8px;
+  margin: 0;
+  color: var(--neon-cyan);
+}
+
+.progress-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 5px;
+  color: var(--text-dim);
+  line-height: 2;
+}
+
+.progress-list li {
+  border-bottom: 1px solid #2a2a38;
+  padding: 6px 0;
+}
+
+/* End screens */
+.end-title {
+  font-size: 14px;
+  color: var(--neon-cyan);
+  margin-bottom: 1rem;
+}
+
+.end-text {
+  font-size: 8px;
+  color: var(--text-dim);
+  max-width: 32rem;
+  margin-bottom: 2rem;
+  line-height: 2;
+}
+
+#screen-gameover.win .end-title {
+  color: var(--neon-green);
+}
+
+#screen-gameover {
+  z-index: 250;
+}
+
+/* Panel shake on player hit */
+.combat-panel.player-hit {
+  animation: shake 0.35s ease;
+}
+
+@media (min-width: 600px) {
+  body {
+    font-size: 11px;
+  }
+
+  .btn {
+    font-size: 9px;
+  }
+}

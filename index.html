@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BHAARADWAJ'S ADVENTURE GAME</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Start screen -->
+    <section id="screen-start" class="screen active">
+      <h1 class="game-title">BHAARADWAJ'S ADVENTURE GAME</h1>
+      <button type="button" id="btn-start" class="btn btn-primary">START GAME</button>
+      <button type="button" id="btn-continue" class="btn btn-secondary hidden">CONTINUE</button>
+    </section>
+
+    <!-- Intro overlay -->
+    <section id="screen-intro" class="screen overlay">
+      <p id="intro-text" class="intro-line"></p>
+      <button type="button" id="btn-intro-next" class="btn btn-arrow" aria-label="Next">→</button>
+    </section>
+
+    <!-- Main game -->
+    <section id="screen-game" class="screen">
+      <header class="hud">
+        <div class="hud-stats">
+          <div class="stat-row">
+            <span class="label">LV</span>
+            <span id="hud-level">1</span>
+          </div>
+          <div class="bar-wrap">
+            <span class="label">HP</span>
+            <div class="bar bar-hp"><div id="bar-hp-fill" class="bar-fill"></div></div>
+            <span id="hud-hp-text" class="bar-text">100/100</span>
+          </div>
+          <div class="bar-wrap">
+            <span class="label">XP</span>
+            <div class="bar bar-xp"><div id="bar-xp-fill" class="bar-fill"></div></div>
+            <span id="hud-xp-text" class="bar-text">0/100</span>
+          </div>
+        </div>
+        <div class="hud-actions">
+          <button type="button" id="btn-map" class="btn btn-small">MAP / LOG</button>
+          <button type="button" id="btn-save" class="btn btn-small">SAVE</button>
+        </div>
+      </header>
+
+      <div id="scene-wrap" class="scene-wrap scene-enter">
+        <div id="scene-image" class="scene-image" role="img" aria-label="Scene"></div>
+      </div>
+
+      <article class="narrative">
+        <p id="story-text" class="story-text"></p>
+      </article>
+
+      <div id="weapon-hud" class="weapon-hud hidden">
+        <span class="label">WEAPON</span>
+        <span id="weapon-name">—</span>
+        <span id="weapon-ability-hint" class="hint">[Z] Ability</span>
+        <span id="ability-cd" class="cd hidden"></span>
+      </div>
+
+      <nav id="choices-nav" class="choices-nav">
+        <div id="choices-generic" class="choices-generic hidden"></div>
+        <div id="choices-location" class="choices-location hidden">
+          <button type="button" id="btn-explore" class="btn btn-choice btn-left">EXPLORE</button>
+          <button type="button" id="btn-avoid" class="btn btn-choice btn-right">AVOID</button>
+        </div>
+      </nav>
+
+      <footer class="inventory-bar">
+        <span class="inv-label">INVENTORY</span>
+        <div id="inventory-slots" class="inventory-slots"></div>
+      </footer>
+    </section>
+
+    <!-- Combat overlay -->
+    <section id="screen-combat" class="overlay combat-overlay hidden">
+      <div id="combat-panel" class="combat-panel">
+        <h2 class="combat-title">COMBAT</h2>
+        <div id="enemy-visual" class="enemy-visual">
+          <div id="enemy-sprite" class="enemy-sprite"></div>
+          <div class="bar-wrap enemy-hp-wrap">
+            <span id="enemy-name" class="enemy-name">Enemy</span>
+            <div class="bar bar-enemy"><div id="bar-enemy-fill" class="bar-fill"></div></div>
+            <span id="enemy-hp-text" class="bar-text">0/0</span>
+          </div>
+        </div>
+        <div id="combat-log" class="combat-log" aria-live="polite"></div>
+        <div class="combat-actions">
+          <button type="button" id="btn-attack" class="btn">ATTACK</button>
+          <button type="button" id="btn-ability" class="btn">ABILITY [Z]</button>
+          <div class="combat-items" id="combat-items"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Replace item modal -->
+    <div id="modal-replace" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="replace-title">
+      <div class="modal-inner">
+        <h3 id="replace-title">INVENTORY FULL</h3>
+        <p id="replace-msg">Replace an item:</p>
+        <div id="replace-slots" class="replace-slots"></div>
+        <button type="button" id="btn-replace-cancel" class="btn btn-small">CANCEL</button>
+      </div>
+    </div>
+
+    <!-- Map / progress panel -->
+    <aside id="panel-map" class="side-panel hidden">
+      <div class="side-panel-head">
+        <h3>PROGRESS</h3>
+        <button type="button" id="btn-map-close" class="btn btn-small">CLOSE</button>
+      </div>
+      <ul id="progress-list" class="progress-list"></ul>
+    </aside>
+
+    <!-- Game over / Win -->
+    <section id="screen-gameover" class="screen overlay hidden">
+      <h2 id="end-title" class="end-title">GAME OVER</h2>
+      <p id="end-text" class="end-text"></p>
+      <button type="button" id="btn-restart" class="btn btn-primary">RESTART</button>
+    </section>
+  </div>
+
+  <!-- Optional: set src to your .ogg/.mp3 for looping BGM -->
+  <audio id="bgm" loop preload="auto"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
